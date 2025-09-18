@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Image</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; text-align: center; }
+        h1 { color: #dc3545; }
+        img { max-width: 300px; border-radius: 6px; margin-bottom: 15px; }
+        form { display: inline-block; }
+        button { background: #dc3545; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; }
+        a { display: inline-block; margin-left: 20px; text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+    <h1>Are you sure you want to delete "{{ object.title }}"?</h1>
+    <img src="{{ object.image.url }}" alt="{{ object.title }}">
+    <div>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">✅ Yes, delete</button>
+        </form>
+        <a href="{% url 'gallery:gallery' %}">❌ Cancel</a>
+    </div>
+</body>
+</html>
